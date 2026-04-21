@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import AuthShell from "./AuthShell";
 import { setLocalSession } from "@/lib/auth/local-session";
+import { Suspense } from "react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -41,6 +42,7 @@ export default function LoginPage() {
   };
 
   return (
+     <Suspense fallback={<div>Loading...</div>}>
     <AuthShell
       variant="login"
       eyebrow="Welcome back"
@@ -158,5 +160,6 @@ export default function LoginPage() {
         </p>
       </form>
     </AuthShell>
+    </Suspense>
   );
 }

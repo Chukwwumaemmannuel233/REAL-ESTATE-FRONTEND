@@ -1,5 +1,10 @@
-import LoginPage from "@/components/auth/LoginPage";
+import { Suspense } from "react";
+import LoginContent from "@/components/auth/LoginPage";
 
 export default function Page() {
-  return <LoginPage />;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LoginContent />
+    </Suspense>
+  );
 }
